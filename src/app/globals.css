@@ -1,0 +1,214 @@
+@import "tailwindcss";
+
+/*
+ * NiceRec Design System
+ *
+ * Golden Ratio (φ = 1.618) Spacing Scale:
+ * 4px → 6px → 10px → 16px → 26px → 42px → 68px → 110px
+ *
+ * Typography Scale (Golden Ratio):
+ * 10px → 13px → 16px → 21px → 26px → 34px → 42px → 55px → 68px
+ *
+ * Neapolitan Color Scheme:
+ * - Vanilla (cream/warm white) - backgrounds, cards
+ * - Strawberry (soft pink) - accents, highlights
+ * - Chocolate (black) - text, primary actions
+ */
+
+:root {
+  /* Golden Ratio Spacing */
+  --space-1: 4px;
+  --space-2: 6px;
+  --space-3: 10px;
+  --space-4: 16px;
+  --space-5: 26px;
+  --space-6: 42px;
+  --space-7: 68px;
+  --space-8: 110px;
+
+  /* Golden Ratio Typography */
+  --text-xs: 10px;
+  --text-sm: 13px;
+  --text-base: 16px;
+  --text-lg: 21px;
+  --text-xl: 26px;
+  --text-2xl: 34px;
+  --text-3xl: 42px;
+  --text-4xl: 55px;
+  --text-5xl: 68px;
+
+  /* Neapolitan Colors */
+  --vanilla: #FAF9F6;
+  --vanilla-dark: #F5F2E8;
+  --vanilla-text: #8B7355;
+
+  --strawberry: #F4C2C2;
+  --strawberry-light: #FDF2F2;
+  --strawberry-text: #8B4A47;
+
+  --chocolate: #1A1A1A;
+  --chocolate-light: #2D2D2D;
+  --chocolate-text: #FFFFFF;
+
+  /* Semantic Colors */
+  --background: #FFFFFF;
+  --foreground: var(--chocolate);
+  --muted: #6B7280;
+  --muted-light: #9CA3AF;
+  --border: #E8E8E8;
+  --input-bg: var(--vanilla);
+  --card-bg: var(--vanilla);
+  --error: #DC2626;
+  --error-light: #FEF2F2;
+  --success: #059669;
+  --success-light: #ECFDF5;
+
+  /* Line Heights (Golden Ratio) */
+  --leading-tight: 1.25;
+  --leading-normal: 1.618;
+  --leading-relaxed: 1.8;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+/* Base Styles */
+html {
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans), -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  line-height: var(--leading-normal);
+  letter-spacing: -0.011em;
+}
+
+/* Notion-style Typography */
+h1, h2, h3, h4, h5, h6 {
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: var(--leading-tight);
+}
+
+/* Selection */
+::selection {
+  background: var(--strawberry);
+  color: var(--chocolate);
+}
+
+/* Focus States - Notion style */
+:focus-visible {
+  outline: 2px solid var(--strawberry);
+  outline-offset: 2px;
+}
+
+/* Custom Scrollbar - Minimal */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--muted-light);
+}
+
+/* Animations */
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.animate-spin {
+  animation: spin 1s linear infinite;
+}
+
+.animate-pulse {
+  animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+.animate-fadeIn {
+  animation: fadeIn 0.3s ease-out forwards;
+}
+
+.animate-shimmer {
+  background: linear-gradient(90deg, var(--vanilla) 25%, var(--vanilla-dark) 50%, var(--vanilla) 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+}
+
+/* Utility Classes */
+.text-balance {
+  text-wrap: balance;
+}
+
+/* Button Base - Notion style */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 500;
+  transition: all 0.15s ease;
+  cursor: pointer;
+  border: none;
+  border-radius: 6px;
+}
+
+.btn:active {
+  transform: scale(0.98);
+}
+
+/* Card Style */
+.card {
+  background: var(--card-bg);
+  border-radius: 8px;
+  border: 1px solid var(--border);
+}
+
+/* Input Style - Notion */
+.input {
+  background: var(--input-bg);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  transition: all 0.15s ease;
+}
+
+.input:hover {
+  border-color: var(--muted-light);
+}
+
+.input:focus {
+  border-color: var(--chocolate);
+  box-shadow: 0 0 0 3px rgba(0, 0, 0, 0.05);
+}

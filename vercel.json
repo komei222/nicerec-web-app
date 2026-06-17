@@ -1,0 +1,7 @@
+{
+  "functions": {
+    "src/app/api/process-stream/route.ts": {
+      "maxDuration": 300
+    }
+  }
+}
